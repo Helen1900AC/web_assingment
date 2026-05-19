@@ -1,0 +1,90 @@
+# Quiz Application Project Report
+
+## 1. Project Overview
+This web application implements a real-time multiplayer quiz game using Node.js, Express, and Socket.IO. The system consists of:
+- A client-side interface built with HTML5, CSS3, and JavaScript
+- A server-side application handling game logic and communication
+- Real-time bidirectional communication using Socket.IO
+
+## 2. System Architecture
+
+### 2.1 Client-Server Communication
+```mermaid
+sequenceDiagram
+    Client->>Server: socket.emit('join', playerName)
+    Server->>Client: socket.on('playerList', updateList)
+    Client->>Server: socket.emit('challenge', opponentId)
+    Server->>Client: socket.on('challengeReceived', showNotification)
+    Client->>Server: socket.emit('answer', {question=098d, answer})
+    Server->>All Clients: socket.emit('gameState', currentState)
+```
+
+### 2.2 Key Socket.IO Events
+| Event Name | Direction | Purpose |
+|------------|-----------|---------|
+| `join` | Client→Server | Register player |
+| `playerList` | Server→Client | Update online players |
+| `challenge` | Client→Server | Initiate game request |
+| `gameStart` | Server→Clients | Begin quiz session |
+| `nextQuestion` | Server→Clients | Send new question |
+| `answer` | Client→Server | Submit player response |
+| `gameEnd` | Server→Clients | Final results |
+
+## 3. Implementation Details
+
+### 3.1 Client-Side Design
+- **Responsive UI** using CSS Flexbox/Grid
+- **Dynamic DOM manipulation** for game states
+- **Event delegation** for answer selection
+- **Progress indicators** for question timer
+
+### 3.2 Server-Side Features
+- **Player management** using Map data structure
+- **Game session tracking** with unique IDs
+- **Question randomization** from predefined set
+- **Score calculation** and validation logic
+
+## 4. Challenges and Solutions
+
+### 4.1 Technical Challenges
+1. **Real-time synchronization**:
+   - Implemented game state machine on server
+   - Used Socket.IO rooms for player pairing
+
+2. **Disconnection handling**:
+   ```javascript
+   socket.on('disconnect', () => {
+       games.forEach((game, id) => {
+           if (game.players.includes(socket.id)) {
+               endGame(id, 'Player disconnected');
+           }
+       });
+   });
+   ```
+
+3. **Mobile responsiveness**:
+   - Added viewport meta tag
+   - Implemented CSS media queries
+
+### 4.2 Lessons Learned
+- Importance of **defensive programming** in real-time apps
+- Benefits of **state management** patterns
+- Value of **comprehensive event logging** for debugging
+
+## 5. Technology Stack
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript
+- **Backend**: Node.js, Express
+- **Real-time**: Socket.IO v4.7
+- **Development**: Codio, Chrome DevTools
+
+## 6. AI Tool Usage Acknowledgement
+- **ChatGPT** used for:
+  - Debugging Socket.IO connection issues
+  - CSS layout suggestions
+  - Report structure advice
+
+## 7. References
+1. Socket.IO Documentation (2023). *Getting Started*. https://socket.io/docs/v4/
+2. MDN Web Docs (2023). *Client-Server Overview*. https://developer.mozilla.org/
+3. Node.js Documentation (2023). *Event-Driven Architecture*. https://nodejs.org/docs/
+

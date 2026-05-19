@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: lightsteelblue;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .screen {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 600px;
+            margin: 20px auto;
+            transition: all 0.3s ease;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        #login-screen {
+            text-align: center;
+        }
+        
+        #player-name {
+            padding: 12px;
+            width: 80%;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        #login-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        #login-btn:hover {
+            background: #45a049;
+        }
+        
+        #player-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        #player-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .challenge-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .challenge-btn:hover {
+            background: #0b7dda;
+        }
+        
+        .empty {
+            color: #777;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        #question-image-container {
+            min-height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+            margin: 15px 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        #question-image {
+            max-width: 100%;
+            max-height: 250px;
+            object-fit: contain;
+        }
+        
+        #options-container {
+            display: grid;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .option-btn {
+            padding: 12px;
+            background: #e9e9e9;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+        
+        .option-btn:hover {
+            background: #ddd;
+        }
+        
+        .option-btn.correct {
+            background: #a5d6a7;
+        }
+        
+        .option-btn.incorrect {
+            background: #ef9a9a;
+        }
+        
+        #timer-bar {
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 4px;
+            margin-top: 20px;
+            transition: width 0.1s linear;
+        }
+        
+        nav {
+            background-color: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .nav-links li {
+            margin-right: 15px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background-color: #e9ecef;
+        }
+        
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .score-divider {
+            margin: 0 10px;
+        }
+        
+        .score-update {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- 登录界面 -->
+    <div id="login-screen" class="screen">
+        <h1>Welcome to Quiz Game</h1>
+        <input type="text" id="player-name" placeholder="Enter your name">
+        <button id="login-btn">Join Game</button>
+    </div>
+
+    <!-- 大厅界面 -->
+    <div id="lobby-screen" class="screen hidden">
+        <h2>Online Players</h2>
+        <ul id="player-list">
+            <li class="empty">Loading players...</li>
+        </ul>
+        <div id="challenge-container">
+            <p class="empty">No active challenges</p>
+        </div>
+    </div>
+
+    <!-- 游戏界面 -->
+    <div id="game-screen" class="screen hidden">
+        <div class="score-board">
+            <span id="your-score">You: 0</span>
+            <span class="score-divider">vs</span>
+            <span id="opponent-score">Opponent: 0</span>
+        </div>
+
+        <div id="question-image-container">
+            <img id="question-image" alt="Question Image">
+        </div>
+        <p id="question-text"></p>
+        <div id="options-container"></div>
+        <div id="timer-bar" style="width: 100%;"></div>
+    </div>
+
+    <!-- 回合结果界面 -->
+    <div id="result-screen" class="screen hidden">
+        <h2>Round Result</h2>
+        <div id="round-result"></div>
+        <div class="score-update">
+            <div>
+                <span>Your score:</span>
+                <span id="your-round-score">0</span>
+            </div>
+            <div>
+                <span>Opponent score:</span>
+                <span id="opponent-round-score">0</span>
+            </div>
+        </div>
+        <p id="next-round-timer">Next round starting in 5 seconds...</p>
+    </div>
+
+    <!-- 最终结果界面 -->
+    <div id="final-screen" class="screen hidden">
+        <h2>Game Over</h2>
+        <div id="final-result"></div>
+        <button id="play-again-btn">Play Again</button>
+    </div>
+
+    <script src="js/quiz.js"></script>
+</body>
+
+</html>

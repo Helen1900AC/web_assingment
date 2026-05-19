@@ -1,0 +1,229 @@
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Website</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        /* 基础样式重置 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; padding-top: 70px; }
+        
+    </style>
+</head>
+
+<body>
+    <h1 id=about>More About Me.</h1>
+    <nav class="nav-links"> 
+        <a href="index.html" id=homepage2>Home</a>
+        <a href="quiz.html" id=quizpage2>Quiz</a>
+    </nav>
+    <div class="aca">
+        <h2>Academic Interests</h2>
+        <br>
+        <p>My academic pursuits center around computer algorithms, a field where I've honed my skills through courses in Data Structures and Algorithms, as well as Algorithm Design and Analysis. These courses have not only deepened my understanding of algorithmic complexity and optimization but also equipped me with practical coding proficiency. In the realm of artificial intelligence, I'm particularly fascinated by large language models and reasoning models. I'm eager to explore how large language models revolutionize natural language processing with their advanced architectures and pre-training techniques, and I'm also intrigued by the mechanisms behind reasoning models, especially in enhancing interpretability and solving complex problems.</p>
+    </div>   
+    <div class="hole">
+        <h2>Hobbies and Leisure Activities</h2>
+        <br>
+        <p>Outside of academics, I have a rich tapestry of hobbies that enrich my life. Music is my sanctuary; I enjoy listening to a diverse range of genres, from classical masterpieces to independent folk music. As a piano player, I find joy in translating musical notes into harmonious melodies. Drawing is another passion of mine. Whether it's sketching with pencils or creating digital art, I lose myself in the world of colors and lines.</p><br>
+        <p>I'm also an avid traveler, always on the lookout for new landscapes and cultures. Film, especially science fiction and documentaries, sparks my imagination and offers fresh perspectives. I cherish the time spent with my siblings, engaging in heartfelt conversations and fun activities. Thrill-seeking sports like skateboarding add excitement to my routine, while the elegance of piano playing balances my love for dynamic activities. These hobbies not only provide relaxation but also inspire my creativity and problem-solving skills in academic endeavors.</p>
+    </div>
+    <div class="aff">
+        <h2>Personal Affinities</h2>
+        <br>
+        <p>My heart is captivated by the enchanting beauty of a snowy day. The sight of snowflakes gently cascading to the ground, blanketing the world in a pristine layer of white, evokes a sense of tranquility and wonder. I'm also deeply immersed in the realm of science fiction novels, where imaginative plots and futuristic concepts transport me to alternate universes, fueling my creativity and curiosity about technological possibilities.</p>
+        <br>
+        <p>The allure of the North holds a special place in my soul. Its vast landscapes, from the majestic mountains to the expansive frozen terrains, offer a unique blend of rugged charm and serene beauty. Ballet, with its graceful movements and expressive storytelling, mesmerizes me; each performance is a testament to the artistry and discipline of the dancers.</p>
+        <br>
+        <p>My affection extends to two beloved feline and canine companions. Samoyeds, with their fluffy white coats and cheerful demeanor, bring warmth and joy, while Ragdoll cats, known for their striking blue eyes and gentle nature, provide endless comfort. These diverse interests reflect different facets of my personality, from my love for nature and art to my appreciation for companionship and imagination.</p>
+    </div>
+    <footer>
+        <p>Contact: u13jw23@abdn.ac.uk</p>
+    </footer>
+</body>
+
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>My Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        /* 基础样式重置 */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: lightsteelblue;
+            padding-top: 80px;
+        }
+        /* 导航栏样式 */
+        
+        .nav-links {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgb(124, 150, 193);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 15px 20px;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background-color: #f0f0f0;
+        }
+        /* 主标题样式 */
+        
+        #about {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: #444;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        #about::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #666;
+        }
+        /* 内容区块样式 */
+        
+        .aca,
+        .hole,
+        .aff {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #888;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        /* 页脚样式 */
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: #fff;
+            margin-top: 50px;
+        }
+        /* 响应式设计 */
+        
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            .aca,
+            .hole,
+            .aff {
+                padding: 20px;
+                margin: 0 15px 30px;
+            }
+            #about {
+                font-size: 2rem;
+                margin-bottom: 30px;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav-links">
+        <a href="index.html" id="homepage2">Home</a>
+        <a href="quiz.html" id="quizpage2">Quiz</a>
+    </nav>
+
+    <h1 id="about">More About Me.</h1>
+
+    <div class="aca">
+        <h2>Academic Interests</h2>
+        <p>My academic pursuits center around computer algorithms, a field where I've honed my skills through courses in Data Structures and Algorithms, as well as Algorithm Design and Analysis. These courses have not only deepened my understanding of algorithmic
+            complexity and optimization but also equipped me with practical coding proficiency. In the realm of artificial intelligence, I'm particularly fascinated by large language models and reasoning models. I'm eager to explore how large language
+            models revolutionize natural language processing with their advanced architectures and pre-training techniques, and I'm also intrigued by the mechanisms behind reasoning models, especially in enhancing interpretability and solving complex
+            problems.
+        </p>
+    </div>
+
+    <div class="hole">
+        <h2>Hobbies and Leisure Activities</h2>
+        <p>Outside of academics, I have a rich tapestry of hobbies that enrich my life. Music is my sanctuary; I enjoy listening to a diverse range of genres, from classical masterpieces to independent folk music. As a piano player, I find joy in translating
+            musical notes into harmonious melodies. Drawing is another passion of mine. Whether it's sketching with pencils or creating digital art, I lose myself in the world of colors and lines.</p>
+        <p>I'm also an avid traveler, always on the lookout for new landscapes and cultures. Film, especially science fiction and documentaries, sparks my imagination and offers fresh perspectives. I cherish the time spent with my siblings, engaging in heartfelt
+            conversations and fun activities. Thrill-seeking sports like skateboarding add excitement to my routine, while the elegance of piano playing balances my love for dynamic activities. These hobbies not only provide relaxation but also inspire
+            my creativity and problem-solving skills in academic endeavors.</p>
+    </div>
+
+    <div class="aff">
+        <h2>Personal Affinities</h2>
+        <p>My heart is captivated by the enchanting beauty of a snowy day. The sight of snowflakes gently cascading to the ground, blanketing the world in a pristine layer of white, evokes a sense of tranquility and wonder. I'm also deeply immersed in the
+            realm of science fiction novels, where imaginative plots and futuristic concepts transport me to alternate universes, fueling my creativity and curiosity about technological possibilities.</p>
+        <p>The allure of the North holds a special place in my soul. Its vast landscapes, from the majestic mountains to the expansive frozen terrains, offer a unique blend of rugged charm and serene beauty. Ballet, with its graceful movements and expressive
+            storytelling, mesmerizes me; each performance is a testament to the artistry and discipline of the dancers.</p>
+        <p>My affection extends to two beloved feline and canine companions. Samoyeds, with their fluffy white coats and cheerful demeanor, bring warmth and joy, while Ragdoll cats, known for their striking blue eyes and gentle nature, provide endless comfort.
+            These diverse interests reflect different facets of my personality, from my love for nature and art to my appreciation for companionship and imagination.</p>
+    </div>
+
+    <footer>
+        <p>Contact: u13jw23@abdn.ac.uk</p>
+    </footer>
+</body>
+
+</html>

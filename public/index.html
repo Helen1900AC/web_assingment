@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Website</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <style>
+        /* 基础样式重置 */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            padding-top: 70px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="welcome-header">
+        <span class="smallstar">★        </span>
+        <h1 class="word">Welcome to My Website!</h1>
+        <h2 class="midstar"><span>★</span></h2>
+        <h1><span class="bigstar">★</span></h1>
+    </header>
+    <div>
+        <p id="intro">My name is Jingping Wang and I am studying Artificial Intelligence.</p>
+    </div>
+    <div>
+        <p id="intro2">My English name is Helen and I like warm hugs!</p>
+    </div>
+    <style>
+        .welcome-header span {
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .welcome-header span:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+    <nav class="cosmic-nav">
+        <div class="nav-links">
+            <div>
+                <li id="A">
+                    <a href="about.html">
+                        <italic>About Me</italic>
+                    </a>
+                </li>
+            </div>
+            <div>
+                <li id="Q">
+                    <a href="quiz.html">
+                        <italic> Quiz </italic>
+                    </a>
+                </li>
+            </div>
+        </div>
+        </div class="nav-social">
+        <a href="#"><i class="fas fa-meteor"></i></a>
+        </div>
+    </nav>
+</body>
+
+</html>

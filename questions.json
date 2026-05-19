@@ -1,0 +1,29 @@
+[{
+        "text": "What is the capital of France?",
+        "options": ["London", "Paris", "Berlin", "Madrid"],
+        "correctAnswer": 1,
+        "image": "france.png"
+    },
+    {
+        "text": "Which planet is known as the Red Planet?",
+        "options": ["Venus", "Mars", "Jupiter", "Saturn"],
+        "correctAnswer": 1,
+        "image": "mars.jpg"
+    },
+    {
+        "text": "What is the largest mammal?",
+        "options": ["Elephant", "Blue Whale", "Giraffe", "Polar Bear"],
+        "correctAnswer": 1,
+        "image": "bluewhale.jpg"
+    }, {
+        "text": "Which country is this flag from ? ",
+        "options": ["Canada", "Japan", "Switzerland", "Norway"],
+        "correctAnswer": 0,
+        "image": "OIP-C.jpg"
+    }, {
+        "text": "Who painted the Mona Lisa?",
+        "options": ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Michelangelo"],
+        "correctAnswer": 2,
+        "image": "monalisa.jpg"
+    }
+]
